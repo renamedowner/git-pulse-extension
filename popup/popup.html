@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GitPulse</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body class="theme-dark">
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo-area">
+        <div class="pulse-indicator">
+          <div class="pulse-dot"></div>
+          <div class="pulse-ring"></div>
+        </div>
+        <h1 class="app-title">Git<span class="gradient-text">Pulse</span></h1>
+      </div>
+      <div class="header-actions">
+        <button id="btn-theme-toggle" class="icon-btn" title="Toggle Theme" aria-label="Toggle Theme">
+          <svg class="icon" viewBox="0 0 24 24" width="16" height="16">
+            <circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="currentColor" stroke-width="2"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="nav-tabs">
+      <button class="nav-tab active" data-tab="tab-github">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+          <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+        </svg>
+        <span>GitHub</span>
+      </button>
+      <button class="nav-tab" data-tab="tab-scratchpad">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+          <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+        </svg>
+        <span>Notes</span>
+      </button>
+      <button class="nav-tab" data-tab="tab-tools">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+        </svg>
+        <span>Tools</span>
+      </button>
+      <button class="nav-tab" data-tab="tab-focus">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <polyline points="12 6 12 12 16 14"/>
+        </svg>
+        <span>Focus</span>
+      </button>
+      <button class="nav-tab" data-tab="tab-settings">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+        <span>Settings</span>
+      </button>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="tab-content-wrapper">
+      
+      <!-- TAB 1: GitHub Pulse -->
+      <section id="tab-github" class="tab-pane active">
+        <div class="search-box">
+          <input type="text" id="gh-user-input" placeholder="Enter GitHub username..." spellcheck="false" autocomplete="off">
+          <button id="gh-fetch-btn" class="primary-btn">Fetch</button>
+        </div>
+
+        <div id="gh-loading" class="state-container hidden">
+          <div class="spinner"></div>
+          <p>Connecting to GitHub...</p>
+        </div>
+
+        <div id="gh-error" class="state-container hidden error-state">
+          <p id="gh-error-msg">User not found</p>
+        </div>
+
+        <div id="gh-data" class="gh-data-view hidden">
+          <!-- Profile Card -->
+          <div class="glass-card profile-card">
+            <img id="gh-avatar" src="" alt="Avatar" class="avatar">
+            <div class="profile-info">
+              <div class="name-row">
+                <h2 id="gh-name" class="user-fullname">-</h2>
+                <a id="gh-profile-link" href="#" target="_blank" class="gh-link" title="Open on GitHub">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                    <polyline points="15 3 21 3 21 9"/>
+                    <line x1="10" y1="14" x2="21" y2="3"/>
+                  </svg>
+                </a>
+              </div>
+              <p id="gh-login" class="user-handle">@-</p>
+              <p id="gh-bio" class="user-bio"></p>
+            </div>
+          </div>
+
+          <!-- Quick Stats Grid -->
+          <div class="stats-grid">
+            <div class="stat-pill">
+              <span class="stat-value" id="gh-repos">0</span>
+              <span class="stat-label">Repos</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-value" id="gh-stars">0</span>
+              <span class="stat-label">Stars</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-value" id="gh-followers">0</span>
+              <span class="stat-label">Followers</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-value" id="gh-gists">0</span>
+              <span class="stat-label">Gists</span>
+            </div>
+          </div>
+
+          <!-- Top Repositories -->
+          <div class="section-block">
+            <h3 class="section-title">🌟 Top Repositories</h3>
+            <div id="gh-repos-list" class="repo-list">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+
+          <!-- Recent Activity -->
+          <div class="section-block">
+            <h3 class="section-title">⚡ Recent Activity</h3>
+            <div id="gh-events-list" class="events-list">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: Notes / Scratchpad -->
+      <section id="tab-scratchpad" class="tab-pane">
+        <div class="scratchpad-toolbar">
+          <div class="toolbar-left">
+            <button id="btn-toggle-preview" class="chip-btn active">Edit</button>
+            <button id="btn-show-preview" class="chip-btn">Preview</button>
+          </div>
+          <div class="toolbar-right">
+            <button id="btn-copy-note" class="icon-btn" title="Copy markdown">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+            </button>
+            <button id="btn-download-note" class="icon-btn" title="Export as .md file">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+            </button>
+            <button id="btn-clear-note" class="icon-btn danger" title="Clear note">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="3 6 5 6 21 6"/>
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="editor-container">
+          <textarea id="scratchpad-input" placeholder="# Dev Scratchpad&#10;&#10;- Autosaved instantly&#10;- Markdown support&#10;- Paste snippets & ideas..." spellcheck="false"></textarea>
+          <div id="scratchpad-preview" class="markdown-preview hidden"></div>
+        </div>
+
+        <div class="editor-status-bar">
+          <span id="note-stats">0 words | 0 chars</span>
+          <span id="save-status" class="save-status">Saved</span>
+        </div>
+      </section>
+
+      <!-- TAB 3: Developer Tools -->
+      <section id="tab-tools" class="tab-pane">
+        <div class="tool-selector">
+          <button class="tool-btn active" data-tool="json">JSON Format</button>
+          <button class="tool-btn" data-tool="base64">Base64</button>
+          <button class="tool-btn" data-tool="url">URL Encode</button>
+          <button class="tool-btn" data-tool="uuid">UUID Gen</button>
+          <button class="tool-btn" data-tool="epoch">Timestamp</button>
+        </div>
+
+        <!-- Tool: JSON -->
+        <div id="tool-view-json" class="tool-view active">
+          <div class="tool-action-bar">
+            <button id="btn-format-json" class="primary-btn sm">Format (2 Spaces)</button>
+            <button id="btn-minify-json" class="secondary-btn sm">Minify</button>
+            <button id="btn-copy-tool-out" class="secondary-btn sm">Copy</button>
+          </div>
+          <textarea id="tool-input-json" class="code-box" placeholder="Paste unformatted JSON here..." spellcheck="false"></textarea>
+          <div id="tool-json-error" class="tool-error hidden"></div>
+        </div>
+
+        <!-- Tool: Base64 -->
+        <div id="tool-view-base64" class="tool-view hidden">
+          <div class="tool-action-bar">
+            <button id="btn-b64-encode" class="primary-btn sm">Encode</button>
+            <button id="btn-b64-decode" class="secondary-btn sm">Decode</button>
+            <button id="btn-b64-copy" class="secondary-btn sm">Copy</button>
+          </div>
+          <textarea id="tool-input-b64" class="code-box" placeholder="Enter text to encode/decode in Base64..." spellcheck="false"></textarea>
+        </div>
+
+        <!-- Tool: URL -->
+        <div id="tool-view-url" class="tool-view hidden">
+          <div class="tool-action-bar">
+            <button id="btn-url-encode" class="primary-btn sm">Encode URI</button>
+            <button id="btn-url-decode" class="secondary-btn sm">Decode URI</button>
+            <button id="btn-url-copy" class="secondary-btn sm">Copy</button>
+          </div>
+          <textarea id="tool-input-url" class="code-box" placeholder="Enter URL or string to encode/decode..." spellcheck="false"></textarea>
+        </div>
+
+        <!-- Tool: UUID -->
+        <div id="tool-view-uuid" class="tool-view hidden">
+          <div class="tool-action-bar">
+            <button id="btn-gen-uuid" class="primary-btn sm">Generate UUID v4</button>
+            <button id="btn-gen-uuid-bulk" class="secondary-btn sm">Generate 5</button>
+          </div>
+          <textarea id="tool-output-uuid" class="code-box" readonly placeholder="Click generate to create UUIDs..." spellcheck="false"></textarea>
+        </div>
+
+        <!-- Tool: Timestamp -->
+        <div id="tool-view-epoch" class="tool-view hidden">
+          <div class="epoch-box">
+            <div class="epoch-current">
+              <span class="epoch-label">Current Epoch:</span>
+              <span id="current-epoch-val" class="epoch-highlight">0</span>
+              <button id="btn-copy-epoch" class="icon-btn sm">
+                <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+              </button>
+            </div>
+            <div class="epoch-converter">
+              <input type="text" id="epoch-input" placeholder="Enter Unix timestamp (sec or ms)..." spellcheck="false">
+              <button id="btn-convert-epoch" class="primary-btn sm">Convert</button>
+            </div>
+            <div id="epoch-result" class="epoch-result-card hidden">
+              <div><strong>UTC:</strong> <span id="epoch-utc">-</span></div>
+              <div><strong>Local:</strong> <span id="epoch-local">-</span></div>
+              <div><strong>Relative:</strong> <span id="epoch-rel">-</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: Focus / Pomodoro -->
+      <section id="tab-focus" class="tab-pane">
+        <div class="pomodoro-container">
+          <div class="pomodoro-modes">
+            <button class="pomo-mode-btn active" data-mode="work">Work (25m)</button>
+            <button class="pomo-mode-btn" data-mode="short">Short Break (5m)</button>
+            <button class="pomo-mode-btn" data-mode="long">Long Break (15m)</button>
+          </div>
+
+          <div class="timer-dial">
+            <svg class="timer-svg" viewBox="0 0 200 200">
+              <circle class="timer-track" cx="100" cy="100" r="85"/>
+              <circle id="timer-progress" class="timer-circle" cx="100" cy="100" r="85"/>
+            </svg>
+            <div class="timer-content">
+              <div id="timer-display" class="timer-digits">25:00</div>
+              <div id="timer-status-text" class="timer-label">Focus Session</div>
+            </div>
+          </div>
+
+          <div class="timer-controls">
+            <button id="btn-timer-toggle" class="primary-btn lg">Start</button>
+            <button id="btn-timer-reset" class="secondary-btn lg">Reset</button>
+          </div>
+
+          <div class="pomo-stats">
+            <span>Completed Today: <strong id="pomo-count">0</strong> 🔥</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: Settings -->
+      <section id="tab-settings" class="tab-pane">
+        <div class="settings-list">
+          <div class="setting-group">
+            <label for="setting-default-user">Default GitHub Username</label>
+            <input type="text" id="setting-default-user" placeholder="e.g. torvalds" spellcheck="false">
+          </div>
+
+          <div class="setting-group">
+            <label for="setting-gh-token">Personal Access Token (Optional)</label>
+            <input type="password" id="setting-gh-token" placeholder="ghp_... (increases rate limit)" spellcheck="false">
+            <small class="setting-hint">Stored locally on your device only.</small>
+          </div>
+
+          <div class="setting-group">
+            <label for="setting-sound-toggle">Audio Feedback</label>
+            <div class="toggle-row">
+              <span>Synthesizer chimes on timer finish</span>
+              <input type="checkbox" id="setting-sound-toggle" checked>
+            </div>
+          </div>
+
+          <button id="btn-save-settings" class="primary-btn w-full">Save Preferences</button>
+          <div id="settings-save-alert" class="save-toast hidden">Settings saved!</div>
+        </div>
+
+        <div class="about-card">
+          <p><strong>GitPulse v1.0.0</strong></p>
+          <p>Open Source Developer Productivity Suite</p>
+          <a href="https://github.com/renamedowner/git-pulse-extension" target="_blank" class="accent-link">GitHub Repository</a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Global Toast Notification -->
+    <div id="app-toast" class="app-toast hidden">Copied to clipboard!</div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

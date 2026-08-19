@@ -1,0 +1,36 @@
+name: Lint & Validation
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Validate Manifest V3 JSON
+        run: |
+          node -e "
+            const fs = require('fs');
+            const manifest = JSON.parse(fs.readFileSync('manifest.json', 'utf8'));
+            if (manifest.manifest_version !== 3) {
+              console.error('Invalid manifest_version');
+              process.exit(1);
+            }
+            console.log('Manifest V3 validation passed for:', manifest.name, 'v' + manifest.version);
+          "
+
+      - name: Check Required Files
+        run: |
+          test -f popup/popup.html || exit 1
+          test -f popup/popup.css || exit 1
+          test -f popup/popup.js || exit 1
+          test -f background/service-worker.js || exit 1
+          test -f icons/icon128.png || exit 1
+          echo "All critical extension files present."
